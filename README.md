@@ -34,13 +34,13 @@ Confirm the backend is running by visiting `http://localhost:8080/api/health`.
 
 ## Deploying on Render
 
-The root `render.yaml` configures a Node web service and a persistent disk for the SQLite database. To publish it:
+The root `render.yaml` configures a free Node web service on Render. To publish it:
 
 1. Push this project to a GitHub repository.
 2. In Render, choose **New → Blueprint**, connect the repository, and deploy the Blueprint.
 3. When deployment finishes, open the `onrender.com` URL shown in the Render dashboard.
 
-The Blueprint uses a paid Starter web service and a 1 GB persistent disk so saved game data survives restarts and deployments. Review Render's current pricing before deploying.
+The Blueprint uses Render's free web service, which may sleep after 15 minutes without traffic and take about a minute to wake. It has no persistent disk, so SQLite data (including saved programs, game state, and leaderboard scores) can be lost when the service sleeps, restarts, or redeploys. Choose a paid service with a persistent disk if saved data must survive.
 
 The app is public and has no sign-in. Anyone with the URL can use it, and the public API currently allows changes to shared game data, saved programs, and the leaderboard (including clearing the leaderboard). Do not store private information in it.
 
