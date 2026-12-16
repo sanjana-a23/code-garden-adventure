@@ -1,0 +1,17 @@
+{
+  "name": "code-garden-adventure",
+  "version": "1.0.0",
+  "description": "Code Garden Adventure - kids coding practice game with Node.js, Express, and SQLite backend",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "node tests/e2e-test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pdfjs-dist": "^3.11.174"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.2.0"
+  }
+}

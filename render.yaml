@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: code-garden-adventure
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /var/data/code_garden.db
+    disk:
+      name: code-garden-data
+      mountPath: /var/data
+      sizeGB: 1
